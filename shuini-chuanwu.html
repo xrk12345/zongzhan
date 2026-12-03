@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水泥厂船坞｜上海工业遗存</title>
+<style>
+:root{
+  --bg:#f6f5f2;--surface:#fff;--ink:#1d1f20;--muted:#6d6c66;
+  --line:rgba(29,31,32,.12);--accent:#8f6a45;--dark:#171a1c;
+  --font-sans:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,dl,dd{margin:0}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.section{padding:clamp(64px,9vw,132px) 0}
+.section--line{border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px}
+.section-title{font-family:var(--font-serif);font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:600;letter-spacing:.06em;line-height:1.35}
+.prose{color:#3b3d3e;font-size:clamp(.98rem,1.4vw,1.06rem);line-height:2}
+.prose + .prose{margin-top:1.15em}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .95s var(--ease),transform .95s var(--ease);transition-delay:var(--d,0s);will-change:opacity,transform}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(246,245,242,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:background .4s ease,border-color .4s ease}
+.nav.is-scrolled{background:rgba(246,245,242,.94);border-bottom-color:var(--line)}
+.nav__inner{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,56px);height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav__brand{font-family:var(--font-serif);font-size:1.02rem;font-weight:600;letter-spacing:.12em;white-space:nowrap}
+.nav__links{display:flex;align-items:center;gap:clamp(16px,2.6vw,34px);min-width:0}
+.nav__link{font-size:13.5px;letter-spacing:.1em;color:var(--muted);transition:color .3s ease;padding:6px 0;white-space:nowrap}
+.nav__link:hover{color:var(--ink)}
+.nav__meta{font-size:11.5px;letter-spacing:.18em;color:var(--muted);white-space:nowrap}
+.hero{padding-top:68px}
+.hero__media{position:relative;height:clamp(300px,54vw,610px);overflow:hidden;background:linear-gradient(140deg,#dfdbd4 0%,#c2bcb1 48%,#8d877c 100%)}
+.hero__media .media__img{transform:scale(1.04)}
+.hero__media.is-in .media__img{transform:scale(1)}
+.media__img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease,transform 1.6s var(--ease)}
+.media__img.is-loaded{opacity:1}
+.media__img.is-failed{display:none}
+.media__fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.82);font-family:var(--font-serif);font-size:clamp(1rem,2.6vw,1.5rem);letter-spacing:.4em;text-indent:.4em}
+.media__caption{position:absolute;left:0;bottom:0;right:0;padding:clamp(14px,2.4vw,22px) clamp(20px,5vw,56px);font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.9);background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0));display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.media__caption span{opacity:.86}
+.intro{padding:clamp(52px,7vw,96px) 0 clamp(20px,3vw,36px)}
+.intro__title{font-family:var(--font-serif);font-size:clamp(2.3rem,8vw,5.4rem);font-weight:600;letter-spacing:.08em;line-height:1.1;margin-bottom:clamp(14px,2vw,20px)}
+.intro__kicker{font-size:clamp(13px,1.8vw,15px);letter-spacing:.14em;color:var(--accent);margin-bottom:clamp(16px,2.4vw,24px);line-height:1.8}
+.intro__lede{max-width:64ch;font-size:clamp(1rem,1.7vw,1.16rem);color:#40423f;line-height:1.95}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;margin-top:clamp(34px,5vw,58px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--line)}
+.stat{background:var(--bg);padding:clamp(18px,2.6vw,28px) clamp(14px,2vw,22px);min-width:0}
+.stat dt{font-size:12px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px}
+.stat dd{font-family:var(--font-serif);font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:600;letter-spacing:.03em;line-height:1.45}
+.stat dd small{font-family:var(--font-sans);font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:.06em;margin-left:4px}
+.stat dd.is-text{font-family:var(--font-sans);font-size:clamp(.95rem,1.6vw,1.06rem);font-weight:500;letter-spacing:.02em}
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:start}
+.about--single{grid-template-columns:minmax(0,1fr)}
+.about__text .section-title{margin-bottom:clamp(20px,2.4vw,30px)}
+.about__media{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(140deg,#e2ded7 0%,#bdb7ac 100%)}
+.about__media .media__img{position:absolute;inset:0}
+.band{position:relative;height:clamp(220px,40vw,440px);overflow:hidden;background:linear-gradient(140deg,#d9d5ce 0%,#a8a29a 100%)}
+.band .media__img{position:absolute;inset:0}
+.band .media__caption{background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0))}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,2.2vw,26px);margin-top:clamp(34px,4.6vw,56px)}
+.card{background:var(--surface);border:1px solid var(--line);padding:clamp(24px,3vw,34px);min-width:0;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -28px rgba(23,26,28,.5)}
+.card__num{font-family:var(--font-serif);font-size:13px;letter-spacing:.16em;color:var(--accent);margin-bottom:18px}
+.card__title{font-family:var(--font-serif);font-size:1.22rem;font-weight:600;letter-spacing:.06em;margin-bottom:12px}
+.card__text{font-size:14.5px;line-height:1.9;color:var(--muted)}
+.more-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(28px,4vw,44px)}
+.more-item{background:var(--bg);padding:18px 20px;display:flex;align-items:baseline;gap:13px;min-width:0;transition:background .3s ease}
+.more-item:hover{background:#fff}
+.more-item .num{font-family:var(--font-serif);font-size:12px;color:var(--accent);letter-spacing:.1em;flex:none}
+.more-item .nm{font-size:15px;letter-spacing:.04em;min-width:0}
+.more-item .ar{font-size:11px;color:var(--muted);margin-left:auto;flex:none}
+.footer{border-top:1px solid var(--line);padding:clamp(32px,4vw,52px) 0}
+.footer__inner{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between}
+.footer__brand{font-family:var(--font-serif);font-size:.98rem;letter-spacing:.14em}
+.footer__note{font-size:12px;line-height:1.9;color:var(--muted);max-width:72ch}
+@media (max-width:900px){
+  .about{grid-template-columns:minmax(0,1fr)}
+  .about__media{order:-1}
+}
+@media (max-width:640px){
+  .nav__links{gap:14px}
+  .nav__link{font-size:12.5px}
+  .nav__meta{display:none}
+  .nav__inner{height:60px}
+  .hero{padding-top:60px}
+  .hero__media{height:clamp(260px,64vw,380px)}
+}
+</style>
+</head>
+<body>
+
+<!-- SECTION: nav -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html">上海 · 工业遗存</a>
+    <div class="nav__links">
+      <a class="nav__link" href="#about">概况</a>
+      <a class="nav__link" href="#points">看点</a>
+      <a class="nav__link" href="#more">全部地点</a>
+    </div>
+    <div class="nav__meta">03 / 13</div>
+  </div>
+</nav>
+
+<!-- SECTION: hero -->
+<header class="hero" id="top">
+  <div class="hero__media media reveal">
+    <div class="media__fallback" aria-hidden="true">水泥厂船坞</div>
+    <img class="media__img" data-image="https://agent.qianwen.com/service/656f0d23-b39c-4a/1b56bb5892f0380d947a5b14898d1f63" alt="西岸梦中心船坞建筑外观与前广场聚集的人群">
+    <div class="media__caption"><span>西岸梦中心船坞外观与广场</span></div>
+  </div>
+</header>
+
+<!-- SECTION: intro -->
+<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow reveal">CEMENT PLANT DRYDOCK</p>
+    <h1 class="intro__title reveal" style="--d:.08s">水泥厂船坞</h1>
+    <p class="intro__kicker reveal" style="--d:.14s">老水泥厂船坞，现在是江边的“梦船坞”</p>
+    <p class="intro__lede reveal" style="--d:.2s">位于龙腾大道 2266 号西岸梦中心内，原是上海水泥厂的水运停靠船坞。改造后以“梦船坞”之名开放，又称船坞剧场，在石阶上听音乐会、看露天电影，是西岸最有人气的滨水空间之一。</p>
+    <dl class="stats">
+      <div class="stat reveal" style="--d:0.24s">
+        <dt>所在地址</dt>
+        <dd class="is-text">龙腾大道 2266 号</dd>
+      </div>
+      <div class="stat reveal" style="--d:0.32s">
+        <dt>历史用途</dt>
+        <dd>水泥厂水运船坞</dd>
+      </div>
+      <div class="stat reveal" style="--d:0.40s">
+        <dt>随梦中心开放</dt>
+        <dd class="is-text">2024 年 8 月</dd>
+      </div>
+      <div class="stat reveal" style="--d:0.48s">
+        <dt>所获评价</dt>
+        <dd class="is-text">市民“家门口的好去处”</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- SECTION: about -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about__text">
+      <p class="eyebrow reveal">CONCEPT</p>
+      <h2 class="section-title reveal" style="--d:.06s">船坞里的露天剧场</h2>
+      <p class="prose reveal" style="--d:0.12s">船坞所在的龙腾大道 2266 号，曾矗立着亚洲规模最大的水泥厂。作为工厂的运货枢纽，货船在此停靠装卸，水泥墩台记录下数十年的工业繁忙。2009 年水泥厂关停搬迁，船坞遗存被留在江畔；2014 年西岸梦中心更新计划启动，船坞作为重要工业遗存被精心保留下来。</p>
+      <p class="prose reveal" style="--d:0.18s">改造保留了船坞的历史结构，拆除原有围护，用玻璃幕墙和铝板对顶部空间作必要围合，让整个船坞向滨江步道完全敞开。观众沿石阶随性而坐，没有对号入座，听乐队吟唱、看露天电影；亲水平台与观水空间强化了人与黄浦江的联系，成为一处能让人坐下来的“水岸剧场”。</p>
+    </div>
+    <div class="about__media media reveal" style="--d:.16s">
+      <div class="media__fallback" aria-hidden="true">实景</div>
+      <img class="media__img" data-image="https://agent.qianwen.com/service/656f0d23-b39c-4a/ebdc89b41332a5988f04a3ff165e1f80" alt="夜间灯光下展现内部结构的船坞剧场景象">
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: band -->
+<section class="band media reveal">
+  <div class="media__fallback" aria-hidden="true">水泥厂船坞</div>
+  <img class="media__img" data-image="https://agent.qianwen.com/service/656f0d23-b39c-4a/573bed16fd82483f8f4b436d3bb99f50" alt="带有红色楼梯结构沿江而立的船坞建筑外观">
+  <div class="media__caption"><span>红色楼梯与船坞沿江轮廓</span></div>
+</section>
+
+<!-- SECTION: points -->
+<section class="section section--line" id="points">
+  <div class="wrap">
+    <p class="eyebrow reveal">HIGHLIGHTS</p>
+    <h2 class="section-title reveal" style="--d:.06s">值得留意的细节</h2>
+    <div class="cards">
+      <article class="card reveal" style="--d:0.10s">
+        <div class="card__num">01</div>
+        <h3 class="card__title">石阶剧场</h3>
+        <p class="card__text">以百年船坞为天然舞台，观众沿石阶席地而坐，不设对号入座，音乐会与露天电影轮番上演，粗犷工业感与江风夜色融为一体。</p>
+      </article>
+      <article class="card reveal" style="--d:0.18s">
+        <div class="card__num">02</div>
+        <h3 class="card__title">凭栏观江</h3>
+        <p class="card__text">改造强调与水的互动，亲水平台和观水空间让人贴近黄浦江，凭栏观江、遛犬社交皆宜，是深度融入市民日常的滨江生活新聚场。</p>
+      </article>
+      <article class="card reveal" style="--d:0.26s">
+        <div class="card__num">03</div>
+        <h3 class="card__title">岁月肌理</h3>
+        <p class="card__text">精心保留的水泥墩台与斑驳肌理，是昔日运货枢纽的历史注脚；玻璃与铝板的新围合与旧框架并置，可近距离阅读城市更新的层层痕迹。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: more -->
+<section class="section section--line" id="more">
+  <div class="wrap">
+    <p class="eyebrow reveal">MORE PLACES</p>
+    <h2 class="section-title reveal" style="--d:.06s">同一条江岸线上的其他地点</h2>
+    <div class="more-list">
+      <a class="more-item reveal" style="--d:0.04s" href="shuini-matou.html">
+        <span class="num">01</span>
+        <span class="nm">水泥厂码头</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.08s" href="longhua-matou.html">
+        <span class="num">02</span>
+        <span class="nm">龙华码头</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.12s" href="mengzhongxin.html">
+        <span class="num">04</span>
+        <span class="nm">西岸梦中心</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.16s" href="longhua-jichang.html">
+        <span class="num">05</span>
+        <span class="nm">龙华机场</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.20s" href="youguan-yishu.html">
+        <span class="num">06</span>
+        <span class="nm">油罐艺术中心</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.24s" href="beipiao-tadiao.html">
+        <span class="num">07</span>
+        <span class="nm">北票码头塔吊</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.28s" href="binjiang-lvdi.html">
+        <span class="num">08</span>
+        <span class="nm">徐汇滨江绿地公园</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.32s" href="mei-loudou.html">
+        <span class="num">09</span>
+        <span class="nm">煤漏斗走廊</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.36s" href="longmeishuguan.html">
+        <span class="num">10</span>
+        <span class="nm">龙美术馆</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.40s" href="jianshexing-jiqiche.html">
+        <span class="num">11</span>
+        <span class="nm">徐汇滨江建设型蒸汽机车</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.44s" href="jiangwan-station.html">
+        <span class="num">12</span>
+        <span class="nm">淞沪铁路江湾站遗址</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="more-item reveal" style="--d:0.48s" href="xingmeishuguan.html">
+        <span class="num">13</span>
+        <span class="nm">星美术馆</span>
+        <span class="ar">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: footer -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">水泥厂船坞 · 上海工业遗存</div>
+    <p class="footer__note">资料整理自公开报道：上海市徐汇区人民政府门户网站 2026-01-23、澎湃新闻 2025-05-19、上海市人民政府门户网站 2025-08-18、文汇报·上观新闻 2026-11-11。文字与数据以各来源发布时的口径为准，场馆开放时间与航班安排请以官方渠道为准。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var images = document.querySelectorAll('img[data-image]');
+  function markLoaded(img) { img.classList.add('is-loaded'); }
+  for (var i = 0; i < images.length; i++) {
+    (function (img) {
+      img.addEventListener('load', function () { markLoaded(img); });
+      img.addEventListener('error', function () { img.classList.add('is-failed'); });
+      var src = img.dataset.image;
+      if (src) {
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) { markLoaded(img); }
+      }
+    })(images[i]);
+  }
+})();
+
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showAll() { for (var i = 0; i < items.length; i++) { items[i].classList.add('is-in'); } }
+  if (reduce || !('IntersectionObserver' in window)) { showAll(); return; }
+  var observer = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add('is-in');
+        observer.unobserve(entries[i].target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  for (var j = 0; j < items.length; j++) { observer.observe(items[j]); }
+  window.addEventListener('load', function () {
+    if (window.pageYOffset < 10) {
+      var first = document.querySelectorAll('.hero .reveal, .intro .reveal');
+      for (var k = 0; k < first.length; k++) { first[k].classList.add('is-in'); }
+    }
+  });
+})();
+
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav) { return; }
+  function update() {
+    if (window.pageYOffset > 24) { nav.classList.add('is-scrolled'); } else { nav.classList.remove('is-scrolled'); }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

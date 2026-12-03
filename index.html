@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上海 · 工业遗存十二处</title>
+<style>
+/* SECTION: tokens */
+:root{
+  --bg:#f6f5f2;
+  --surface:#ffffff;
+  --ink:#1d1f20;
+  --muted:#6d6c66;
+  --line:rgba(29,31,32,.12);
+  --accent:#8f6a45;
+  --dark:#171a1c;
+  --font-sans:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* SECTION: base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.eyebrow{
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin-bottom:18px;
+}
+.section-title{
+  font-family:var(--font-serif);
+  font-size:clamp(1.7rem,3.4vw,2.5rem);
+  font-weight:600;letter-spacing:.06em;line-height:1.35;
+}
+
+/* SECTION: reveal animation */
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .95s var(--ease),transform .95s var(--ease);
+  transition-delay:var(--d,0s);
+  will-change:opacity,transform;
+}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* SECTION: nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(246,245,242,.72);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:background .4s ease,border-color .4s ease;
+}
+.nav.is-scrolled{background:rgba(246,245,242,.95);border-bottom-color:var(--line)}
+.nav__inner{
+  width:100%;max-width:1160px;margin:0 auto;
+  padding:0 clamp(20px,5vw,56px);
+  height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.nav__brand{
+  font-family:var(--font-serif);font-size:1.02rem;font-weight:600;
+  letter-spacing:.12em;white-space:nowrap;
+}
+.nav__meta{font-size:11.5px;letter-spacing:.18em;color:var(--muted);white-space:nowrap}
+
+/* SECTION: hero */
+.hero{padding:clamp(112px,16vw,168px) 0 clamp(40px,6vw,72px)}
+.hero__title{
+  font-family:var(--font-serif);
+  font-size:clamp(2.1rem,7vw,4.6rem);
+  font-weight:600;letter-spacing:.08em;line-height:1.14;
+  margin-bottom:clamp(18px,2.6vw,26px);
+}
+.hero__lede{
+  max-width:60ch;font-size:clamp(1rem,1.7vw,1.14rem);
+  color:#40423f;line-height:1.95;
+}
+.hero__meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;
+  margin-top:clamp(26px,3.6vw,38px);
+  padding-top:18px;border-top:1px solid var(--line);
+  font-size:12.5px;letter-spacing:.14em;color:var(--muted);
+}
+
+/* SECTION: grid */
+.grid-section{padding:0 0 clamp(64px,9vw,120px)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:clamp(18px,2.6vw,34px);
+}
+.place{
+  display:flex;flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--line);
+  min-width:0;
+  overflow:hidden;
+  transition:transform .55s var(--ease),box-shadow .55s var(--ease),border-color .4s ease;
+}
+.place:hover{
+  transform:translateY(-5px);
+  border-color:rgba(29,31,32,.22);
+  box-shadow:0 24px 46px -32px rgba(23,26,28,.55);
+}
+.place__media{
+  position:relative;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:linear-gradient(140deg,#e2ded7 0%,#b3ada2 100%);
+}
+.place__media .media__img{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  opacity:0;
+  transform:scale(1.04);
+  transition:opacity .9s ease,transform 1.2s var(--ease);
+}
+.place__media .media__img.is-loaded{opacity:1;transform:scale(1)}
+.place:hover .place__media .media__img.is-loaded{transform:scale(1.045)}
+.place__media .media__img.is-failed{display:none}
+.media__fallback{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.82);
+  font-family:var(--font-serif);
+  font-size:1.05rem;letter-spacing:.3em;text-indent:.3em;
+}
+.place__body{
+  padding:clamp(18px,2.4vw,26px);
+  display:flex;flex-direction:column;gap:8px;
+  flex:1;
+}
+.place__no{
+  font-family:var(--font-serif);font-size:12px;
+  letter-spacing:.16em;color:var(--accent);
+}
+.place__name{
+  font-family:var(--font-serif);
+  font-size:clamp(1.18rem,2vw,1.34rem);
+  font-weight:600;letter-spacing:.05em;line-height:1.4;
+}
+.place__kicker{
+  font-size:13.5px;line-height:1.8;color:var(--muted);
+}
+.place__more{
+  margin-top:auto;padding-top:14px;
+  font-size:12px;letter-spacing:.16em;color:var(--muted);
+  display:flex;align-items:center;gap:8px;
+  transition:color .3s ease;
+}
+.place:hover .place__more{color:var(--ink)}
+
+/* SECTION: footer */
+.footer{border-top:1px solid var(--line);padding:clamp(32px,4vw,52px) 0}
+.footer__inner{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between}
+.footer__brand{font-family:var(--font-serif);font-size:.98rem;letter-spacing:.14em}
+.footer__note{font-size:12px;line-height:1.9;color:var(--muted);max-width:72ch}
+
+/* SECTION: responsive */
+@media (max-width:640px){
+  .nav__inner{height:60px}
+  .nav__meta{display:none}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- SECTION: nav -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html">上海 · 工业遗存</a>
+    <div class="nav__meta">ELEVEN PLACES ALONG THE RIVER</div>
+  </div>
+</nav>
+
+<!-- SECTION: hero -->
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow reveal">West Bund · Shanghai</p>
+    <h1 class="hero__title reveal" style="--d:.08s">上海<br>工业遗存十二处</h1>
+    <p class="hero__lede reveal" style="--d:.16s">
+      从 1920 年的水泥厂码头，到 1907 年的日晖港货栈；从卸煤的塔吊与料斗，到长在煤码头上的美术馆，
+      再到停在艺术车站里的蒸汽机车。这十二处有的仍在徐汇滨江沿线，有的在虹口的老铁路站址上，
+      共同点是都留着上一轮工业的骨架——铁、煤、砂、油，以及铁路。
+    </p>
+    <div class="hero__meta reveal" style="--d:.22s">
+      <span>十二处地点</span>
+      <span>徐汇滨江为主，含江湾站遗址</span>
+      <span>点击进入单独的介绍页</span>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION: grid -->
+<section class="grid-section">
+  <div class="wrap">
+    <div class="grid">
+
+      <a class="place reveal" style="--d:.04s" href="shuini-matou.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">水泥厂码头</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/0dbac4e2-553c-40/932b4610d14b9a70764f26a256f069c5" alt="二十世纪九十年代上海水泥厂码头及周边厂区航拍全景">
+        </div>
+        <div class="place__body">
+          <span class="place__no">01</span>
+          <h2 class="place__name">水泥厂码头</h2>
+          <p class="place__kicker">百年水泥码头，变身为浦江游船的新起点</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.08s" href="longhua-matou.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">龙华码头</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/c2801e08-0f0e-46/29e65759f9f52a73bcc771c15730aaa5" alt="带有龙华码头标识的建筑外观实景">
+        </div>
+        <div class="place__body">
+          <span class="place__no">02</span>
+          <h2 class="place__name">龙华码头</h2>
+          <p class="place__kicker">2025 年启用的浦江游船码头，南段起点</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.12s" href="shuini-chuanwu.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">水泥厂船坞</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/656f0d23-b39c-4a/1b56bb5892f0380d947a5b14898d1f63" alt="西岸梦中心船坞建筑外观与前广场聚集的人群">
+        </div>
+        <div class="place__body">
+          <span class="place__no">03</span>
+          <h2 class="place__name">水泥厂船坞</h2>
+          <p class="place__kicker">老水泥厂船坞，现在是江边的“梦船坞”</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.12s" href="mengzhongxin.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">西岸梦中心</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/acd88806-30e4-4b/72b2282d66d675dea5024573fd082fc6" alt="西岸梦中心红色工业风建筑体块与滨水商业街区">
+        </div>
+        <div class="place__body">
+          <span class="place__no">04</span>
+          <h2 class="place__name">西岸梦中心</h2>
+          <p class="place__kicker">百年水泥厂变身的滨水文化商业地标</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.16s" href="longhua-jichang.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">龙华机场</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/12009fbe-024e-41/3bb99f5d84cb67c2602849393e846b13" alt="龙华机场中国航空公司机库与飞机的历史照片">
+        </div>
+        <div class="place__body">
+          <span class="place__no">05</span>
+          <h2 class="place__name">龙华机场</h2>
+          <p class="place__kicker">黄浦江畔的百年机场</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.20s" href="youguan-yishu.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">油罐艺术中心</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/057fa4a2-04ea-49/fa8bda150b0f6ff8abb7bdea2ae724dc" alt="上海油罐艺术中心白色圆柱罐体建筑全景">
+        </div>
+        <div class="place__body">
+          <span class="place__no">06</span>
+          <h2 class="place__name">油罐艺术中心</h2>
+          <p class="place__kicker">五个航油罐改造的无边界艺术公园</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.24s" href="beipiao-tadiao.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">北票码头塔吊</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/5bf08305-5a48-4b/05dbd399abdabf725a7f06b7f8f42f4d" alt="徐汇滨江橙色塔吊与卢浦大桥同框">
+        </div>
+        <div class="place__body">
+          <span class="place__no">07</span>
+          <h2 class="place__name">北票码头塔吊</h2>
+          <p class="place__kicker">两座橙色塔吊，矗立江畔的工业雕塑</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.28s" href="binjiang-lvdi.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">滨江绿地公园</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/e8636d10-7e0d-4b/f3386c427d43047fe268efabb2ed69b4" alt="徐汇滨江绿地、沿江步道与现代建筑群全景">
+        </div>
+        <div class="place__body">
+          <span class="place__no">08</span>
+          <h2 class="place__name">徐汇滨江绿地公园</h2>
+          <p class="place__kicker">黄浦江西岸的公共生活带</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.32s" href="mei-loudou.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">煤漏斗走廊</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/ac616dff-b527-4d/1468f491005968d1143fcb48d46b1d95" alt="龙美术馆西岸馆清水混凝土煤漏斗外观">
+        </div>
+        <div class="place__body">
+          <span class="place__no">09</span>
+          <h2 class="place__name">煤漏斗走廊</h2>
+          <p class="place__kicker">卸煤桥化作龙美术馆的混凝土斗廊</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.36s" href="longmeishuguan.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">龙美术馆</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/b6804bf7-4b94-4f/ad5d4dc626a5eefca71e4584bdd10202" alt="龙美术馆西岸馆清水混凝土伞拱建筑外观">
+        </div>
+        <div class="place__body">
+          <span class="place__no">10</span>
+          <h2 class="place__name">龙美术馆</h2>
+          <p class="place__kicker">煤码头上长出的清水混凝土美术馆</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.40s" href="jianshexing-jiqiche.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">建设型蒸汽机车</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/9779e419-44d0-4d/9580e7d8367c7c154452bc902a6f24e6" alt="徐汇滨江星美术馆旁黑色蒸汽机车头与绿皮车厢">
+        </div>
+        <div class="place__body">
+          <span class="place__no">11</span>
+          <h2 class="place__name">徐汇滨江建设型蒸汽机车</h2>
+          <p class="place__kicker">星美术馆旁的黑色车头与两节绿皮车厢</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+      <a class="place reveal" style="--d:.44s" href="jiangwan-station.html">
+        <div class="place__media">
+          <div class="media__fallback" aria-hidden="true">江湾站遗址</div>
+          <img class="media__img" data-image="https://agent.qianwen.com/service/08e92b25-2044-41/3173159f65fdbfbca3cb028893483ae6" alt="停放在创意园区内的 8260 号蒸汽机车头">
+        </div>
+        <div class="place__body">
+          <span class="place__no">12</span>
+          <h2 class="place__name">淞沪铁路江湾站遗址</h2>
+          <p class="place__kicker">1876 年通车，江湾段响起中国铁路的第一声汽笛</p>
+          <span class="place__more">阅读全文 →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: footer -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">上海 · 工业遗存十二处</div>
+    <p class="footer__note">
+      各页资料整理自公开报道，包括新华网、澎湃新闻、上观新闻、上海市及徐汇区、虹口区政府网站、场馆官网与百度百科等；
+      数据以来源发布时的口径为准，开放时间与航班安排请以官方渠道公布为准。
+    </p>
+  </div>
+</footer>
+
+<script>
+/* SECTION: image binding */
+(function () {
+  var images = document.querySelectorAll('img[data-image]');
+  function markLoaded(img) { img.classList.add('is-loaded'); }
+  for (var i = 0; i < images.length; i++) {
+    (function (img) {
+      img.addEventListener('load', function () { markLoaded(img); });
+      img.addEventListener('error', function () { img.classList.add('is-failed'); });
+      var src = img.dataset.image;
+      if (src) {
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) { markLoaded(img); }
+      }
+    })(images[i]);
+  }
+})();
+
+/* SECTION: reveal on scroll */
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showAll() { for (var i = 0; i < items.length; i++) { items[i].classList.add('is-in'); } }
+  if (reduce || !('IntersectionObserver' in window)) { showAll(); return; }
+  var observer = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add('is-in');
+        observer.unobserve(entries[i].target);
+      }
+    }
+  }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+  for (var j = 0; j < items.length; j++) { observer.observe(items[j]); }
+  window.addEventListener('load', function () {
+    if (window.pageYOffset < 10) {
+      var first = document.querySelectorAll('.hero .reveal');
+      for (var k = 0; k < first.length; k++) { first[k].classList.add('is-in'); }
+    }
+  });
+})();
+
+/* SECTION: nav state */
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav) { return; }
+  function update() {
+    if (window.pageYOffset > 24) { nav.classList.add('is-scrolled'); } else { nav.classList.remove('is-scrolled'); }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>龙华码头｜上海徐汇滨江</title>
+<style>
+/* SECTION: tokens */
+:root{
+  --bg:#f6f5f2;
+  --surface:#ffffff;
+  --ink:#1d1f20;
+  --muted:#6d6c66;
+  --line:rgba(29,31,32,.12);
+  --accent:#8f6a45;
+  --dark:#171a1c;
+  --font-sans:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* SECTION: base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,dl,dd{margin:0}
+.wrap{
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:0 clamp(20px,5vw,56px);
+}
+.section{padding:clamp(64px,9vw,132px) 0}
+.section--line{border-top:1px solid var(--line)}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:18px;
+}
+.section-title{
+  font-family:var(--font-serif);
+  font-size:clamp(1.7rem,3.4vw,2.5rem);
+  font-weight:600;
+  letter-spacing:.06em;
+  line-height:1.35;
+}
+.prose{
+  color:#3b3d3e;
+  font-size:clamp(.98rem,1.4vw,1.06rem);
+  line-height:2;
+}
+.prose + .prose{margin-top:1.15em}
+
+/* SECTION: reveal animation */
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .95s var(--ease),transform .95s var(--ease);
+  transition-delay:var(--d,0s);
+  will-change:opacity,transform;
+}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* SECTION: nav */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:50;
+  background:rgba(246,245,242,.72);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:background .4s ease,border-color .4s ease;
+}
+.nav.is-scrolled{
+  background:rgba(246,245,242,.94);
+  border-bottom-color:var(--line);
+}
+.nav__inner{
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:0 clamp(20px,5vw,56px);
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.nav__brand{
+  font-family:var(--font-serif);
+  font-size:1.05rem;
+  font-weight:600;
+  letter-spacing:.16em;
+  white-space:nowrap;
+}
+.nav__links{
+  display:flex;
+  align-items:center;
+  gap:clamp(18px,3vw,38px);
+  min-width:0;
+}
+.nav__link{
+  font-size:13.5px;
+  letter-spacing:.12em;
+  color:var(--muted);
+  transition:color .3s ease;
+  padding:6px 0;
+}
+.nav__link:hover{color:var(--ink)}
+.nav__meta{
+  font-size:11.5px;
+  letter-spacing:.2em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+/* SECTION: hero media */
+.hero{padding-top:68px}
+.hero__media{
+  position:relative;
+  height:clamp(300px,54vw,610px);
+  overflow:hidden;
+  background:linear-gradient(140deg,#dfdbd4 0%,#c2bcb1 48%,#8d877c 100%);
+}
+.hero__media .media__img{transform:scale(1.04)}
+.hero__media.is-in .media__img{transform:scale(1)}
+.media__img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1s ease,transform 1.6s var(--ease);
+}
+.media__img.is-loaded{opacity:1}
+.media__img.is-failed{display:none}
+.media__fallback{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(255,255,255,.82);
+  font-family:var(--font-serif);
+  font-size:clamp(1rem,2.6vw,1.5rem);
+  letter-spacing:.4em;
+  text-indent:.4em;
+}
+.media__caption{
+  position:absolute;
+  left:0;bottom:0;
+  right:0;
+  padding:clamp(14px,2.4vw,22px) clamp(20px,5vw,56px);
+  font-size:12px;
+  letter-spacing:.14em;
+  color:rgba(255,255,255,.9);
+  background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0));
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  align-items:baseline;
+}
+.media__caption span{opacity:.86}
+
+/* SECTION: intro */
+.intro{padding:clamp(52px,7vw,96px) 0 clamp(24px,4vw,48px)}
+.intro__title{
+  font-family:var(--font-serif);
+  font-size:clamp(2.6rem,10vw,6.2rem);
+  font-weight:600;
+  letter-spacing:.1em;
+  line-height:1.08;
+  margin-bottom:clamp(18px,2.6vw,28px);
+}
+.intro__lede{
+  max-width:62ch;
+  font-size:clamp(1rem,1.7vw,1.16rem);
+  color:#40423f;
+  line-height:1.95;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;
+  margin-top:clamp(34px,5vw,58px);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:var(--line);
+}
+.stat{
+  background:var(--bg);
+  padding:clamp(18px,2.6vw,28px) clamp(14px,2vw,22px);
+  min-width:0;
+}
+.stat dt{
+  font-size:12px;
+  letter-spacing:.18em;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.stat dd{
+  font-family:var(--font-serif);
+  font-size:clamp(1.15rem,2.2vw,1.5rem);
+  font-weight:600;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.stat dd small{
+  font-family:var(--font-sans);
+  font-size:12.5px;
+  font-weight:400;
+  color:var(--muted);
+  letter-spacing:.06em;
+  margin-left:4px;
+}
+
+/* SECTION: about */
+.about{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(32px,5vw,72px);
+  align-items:start;
+}
+.about__text .section-title{margin-bottom:clamp(20px,2.4vw,30px)}
+.about__media{
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:linear-gradient(140deg,#e2ded7 0%,#bdb7ac 100%);
+}
+.about__media .media__img{position:absolute;inset:0}
+
+/* SECTION: feature */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:clamp(16px,2.2vw,26px);
+  margin-top:clamp(34px,4.6vw,56px);
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:clamp(24px,3vw,34px);
+  min-width:0;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px -28px rgba(23,26,28,.5);
+}
+.card__num{
+  font-family:var(--font-serif);
+  font-size:13px;
+  letter-spacing:.16em;
+  color:var(--accent);
+  margin-bottom:18px;
+}
+.card__title{
+  font-family:var(--font-serif);
+  font-size:1.22rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  margin-bottom:12px;
+}
+.card__text{
+  font-size:14.5px;
+  line-height:1.9;
+  color:var(--muted);
+}
+
+/* SECTION: route */
+.route{background:var(--dark);color:#f2f0ec}
+.route .wrap{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+.route__head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,60px);
+  align-items:end;
+  margin-bottom:clamp(34px,4.6vw,56px);
+}
+.route .eyebrow{color:#c9a179}
+.route .section-title{color:#f6f4f0}
+.route__note{
+  font-size:14px;
+  line-height:1.95;
+  color:rgba(242,240,236,.72);
+  max-width:46ch;
+}
+.route__media{
+  position:relative;
+  aspect-ratio:16/8;
+  overflow:hidden;
+  background:linear-gradient(140deg,#3a3f42 0%,#222628 100%);
+}
+.route__media .media__img{position:absolute;inset:0}
+.route__list{
+  list-style:none;
+  padding:0;
+  margin:clamp(28px,4vw,44px) 0 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:clamp(16px,2.4vw,30px);
+}
+.route__list li{
+  border-top:1px solid rgba(242,240,236,.18);
+  padding-top:14px;
+  font-size:14px;
+  line-height:1.8;
+  color:rgba(242,240,236,.8);
+  min-width:0;
+}
+.route__list strong{
+  display:block;
+  font-family:var(--font-serif);
+  font-size:1rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:#f6f4f0;
+  margin-bottom:6px;
+}
+
+/* SECTION: visit */
+.visit{
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(28px,5vw,72px);
+  align-items:start;
+}
+.info{
+  border-top:1px solid var(--line);
+  margin:0;
+}
+.info__row{
+  display:grid;
+  grid-template-columns:minmax(88px,128px) minmax(0,1fr);
+  gap:16px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  min-width:0;
+}
+.info__row dt{
+  font-size:12.5px;
+  letter-spacing:.16em;
+  color:var(--muted);
+  padding-top:3px;
+}
+.info__row dd{
+  font-size:15px;
+  line-height:1.85;
+  color:#313335;
+  min-width:0;
+  word-break:break-word;
+}
+.tag{
+  display:inline-block;
+  margin:0 8px 8px 0;
+  padding:4px 12px;
+  border:1px solid var(--line);
+  border-radius:100px;
+  font-size:12.5px;
+  letter-spacing:.08em;
+  color:#4a4c4a;
+  background:rgba(255,255,255,.62);
+}
+.visit__tip{
+  margin-top:22px;
+  font-size:13px;
+  line-height:1.9;
+  color:var(--muted);
+}
+
+/* SECTION: footer */
+.footer{
+  border-top:1px solid var(--line);
+  padding:clamp(32px,4vw,52px) 0;
+}
+.footer__inner{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px 28px;
+  align-items:baseline;
+  justify-content:space-between;
+}
+.footer__brand{
+  font-family:var(--font-serif);
+  font-size:.98rem;
+  letter-spacing:.16em;
+}
+.footer__note{
+  font-size:12px;
+  line-height:1.9;
+  color:var(--muted);
+  max-width:70ch;
+}
+
+/* SECTION: responsive */
+@media (max-width:900px){
+  .about,.route__head,.visit{grid-template-columns:minmax(0,1fr)}
+  .about__media{order:-1}
+  .route__head{gap:18px}
+}
+@media (max-width:640px){
+  .nav__links{display:none}
+  .nav__inner{height:60px}
+  .hero{padding-top:60px}
+  .hero__media{height:clamp(260px,64vw,380px)}
+  .stat dd{font-size:1.1rem}
+  .info__row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .info__row dt{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<!-- SECTION: nav -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top">龙华码头</a>
+    <div class="nav__links">
+      <a class="nav__link" href="#about">简介</a>
+      <a class="nav__link" href="#feature">看点</a>
+      <a class="nav__link" href="#route">航线</a>
+      <a class="nav__link" href="#visit">参观</a>
+    </div>
+    <div class="nav__meta">LONGHUA WHARF</div>
+  </div>
+</nav>
+
+<!-- SECTION: hero -->
+<header class="hero" id="top">
+  <div class="hero__media media reveal">
+    <div class="media__fallback" aria-hidden="true">龙华码头</div>
+    <img class="media__img" data-image="https://agent.qianwen.com/service/c2801e08-0f0e-46/29e65759f9f52a73bcc771c15730aaa5" alt="上海徐汇滨江龙华码头建筑外观实景">
+    <div class="media__caption">
+      <span>上海 · 徐汇滨江</span>
+      <span>前身为上海水泥厂码头</span>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION: intro -->
+<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow reveal">Huangpu River · Shanghai</p>
+    <h1 class="intro__title reveal" style="--d:.08s">龙华码头</h1>
+    <p class="intro__lede reveal" style="--d:.16s">
+      位于上海徐汇滨江的龙华码头，由二十世纪二十年代的上海水泥厂码头改造而来。
+      保留工业框架的原始肌理，注入滨水公共空间的新功能，于 2025 年 5 月 19 日中国旅游日
+      正式启用，成为浦江游览南段的新起点。
+    </p>
+
+    <dl class="stats">
+      <div class="stat reveal" style="--d:.24s">
+        <dt>正式启用</dt>
+        <dd>2025.05.19</dd>
+      </div>
+      <div class="stat reveal" style="--d:.32s">
+        <dt>岸线长度</dt>
+        <dd>121<small>米</small></dd>
+      </div>
+      <div class="stat reveal" style="--d:.40s">
+        <dt>游船泊位</dt>
+        <dd>2<small>个 · 2000 吨级</small></dd>
+      </div>
+      <div class="stat reveal" style="--d:.48s">
+        <dt>配套建筑</dt>
+        <dd>地上 2 层<small>地下 1 层</small></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- SECTION: about -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about__text">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="section-title reveal" style="--d:.06s">从工业锈带到生活秀带</h2>
+      <p class="prose reveal" style="--d:.12s">
+        龙华码头的前身，是始建于二十世纪二十年代的上海水泥厂码头。这里曾是亚洲最大的水泥厂码头，
+        万吨货轮往来、水泥罐车穿梭，见证了中国民族工业的兴衰变迁。随着城市更新推进，
+        这条承载记忆的工业岸线被重新定义。
+      </p>
+      <p class="prose reveal" style="--d:.18s">
+        改造以“修旧如旧 + 功能迭代”为思路：原始的水泥柱廊与桁架结构被完整保留，
+        玻璃幕墙与阶梯式绿化嵌入其中，两个 2000 吨级游船泊位落在新的岸线上。
+        工业遗存不再是尘封的标本，而是流动的城市记忆容器。
+      </p>
+      <p class="prose reveal" style="--d:.24s">
+        建筑地下一层设工业历史展厅，陈列老照片与装卸工具；地面两层为咖啡吧与观景台，
+        向北看是西岸的楼群，向东隔江是前滩的轮廓。码头背靠西岸传媒港“梦中心”，
+        与西岸美术馆大道、滨江公共空间连成一片。
+      </p>
+    </div>
+    <div class="about__media media reveal" style="--d:.16s">
+      <div class="media__fallback" aria-hidden="true">码头实景</div>
+      <img class="media__img" data-image="https://agent.qianwen.com/service/c2801e08-0f0e-46/d330038742c87df5e5e8c8b30656bf26" alt="游船停靠在龙华码头岸边，游客在栈桥上行走">
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: feature -->
+<section class="section section--line" id="feature">
+  <div class="wrap">
+    <p class="eyebrow reveal">Highlights</p>
+    <h2 class="section-title reveal" style="--d:.06s">三个值得留意的细节</h2>
+    <div class="cards">
+      <article class="card reveal" style="--d:.10s">
+        <div class="card__num">01</div>
+        <h3 class="card__title">工业肌理</h3>
+        <p class="card__text">水泥框架、柱廊与桁架被原样留下，灰白色主体搭配呼应旧时码头的棕色装饰，历史痕迹清晰可辨。</p>
+      </article>
+      <article class="card reveal" style="--d:.18s">
+        <div class="card__num">02</div>
+        <h3 class="card__title">滨水客厅</h3>
+        <p class="card__text">地下一层的工业历史展厅讲述来路，地面两层的咖啡吧与观景台面向江面，是适合停留的一处公共空间。</p>
+      </article>
+      <article class="card reveal" style="--d:.26s">
+        <div class="card__num">03</div>
+        <h3 class="card__title">水陆空联动</h3>
+        <p class="card__text">江上有游船，岸上有西岸观光双层巴士，空中有直升机观光，徐汇滨江由此形成立体的游览方式。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: route -->
+<section class="route" id="route">
+  <div class="wrap">
+    <div class="route__head">
+      <div>
+        <p class="eyebrow reveal">Route</p>
+        <h2 class="section-title reveal" style="--d:.06s">水岸呼吸新航线</h2>
+      </div>
+      <p class="route__note reveal" style="--d:.12s">
+        从龙华码头启航，沿黄浦江驶向卢浦大桥，在世博 M2 码头江面掉头返回。
+        航程串联西岸梦中心、龙美术馆、久事马术中心、东方体育中心等地标，
+        也补上了浦江游览长期缺失的南段。
+      </p>
+    </div>
+
+    <div class="route__media media reveal" style="--d:.14s">
+      <div class="media__fallback" aria-hidden="true">航线实景</div>
+      <img class="media__img" data-image="https://agent.qianwen.com/service/c2801e08-0f0e-46/ca83a5b820d6432a3b20c0333ee15cc5" alt="龙华码头观光航线上的游船与江面">
+    </div>
+
+    <ul class="route__list">
+      <li class="reveal" style="--d:.10s">
+        <strong>经典航线</strong>
+        龙华码头 — 卢浦大桥 — 世博 M2 码头江面掉头，往返约一小时。
+      </li>
+      <li class="reveal" style="--d:.18s">
+        <strong>滨江环线</strong>
+        此后开通的观光环线，沿西岸滨江绕行，途经多座艺术与体育地标。
+      </li>
+      <li class="reveal" style="--d:.26s">
+        <strong>主题航班</strong>
+        不定期推出宠物、下午茶、演艺等主题航次，把航程做成一段微度假。
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION: visit -->
+<section class="section" id="visit">
+  <div class="wrap visit">
+    <div>
+      <p class="eyebrow reveal">Visit</p>
+      <h2 class="section-title reveal" style="--d:.06s">参观信息</h2>
+      <p class="prose reveal" style="--d:.12s">
+        码头位于徐汇滨江南段，紧邻西岸梦中心，可沿滨江步道步行抵达，
+        也可与西岸观光巴士、地铁线路衔接。游船航班随季节与主题调整，
+        出行前建议先确认当日班次。
+      </p>
+      <p class="visit__tip reveal" style="--d:.18s">
+        提示：航班安排、票价与开放时段以运营方官方渠道公布为准。
+      </p>
+    </div>
+
+    <dl class="info reveal" style="--d:.10s">
+      <div class="info__row">
+        <dt>地址</dt>
+        <dd>上海市徐汇区龙腾大道，西岸梦中心南侧滨江岸线</dd>
+      </div>
+      <div class="info__row">
+        <dt>启用时间</dt>
+        <dd>2025 年 5 月 19 日（中国旅游日）</dd>
+      </div>
+      <div class="info__row">
+        <dt>前身</dt>
+        <dd>上海水泥厂码头，始建于二十世纪二十年代，曾为亚洲最大水泥厂码头</dd>
+      </div>
+      <div class="info__row">
+        <dt>规模</dt>
+        <dd>岸线 121 米；2 个 2000 吨级游船泊位；配套建筑地上 2 层、地下 1 层</dd>
+      </div>
+      <div class="info__row">
+        <dt>配套空间</dt>
+        <dd>地下一层工业历史展厅、地面两层咖啡吧与观景台</dd>
+      </div>
+      <div class="info__row">
+        <dt>游览方式</dt>
+        <dd>
+          <span class="tag">浦江游船</span>
+          <span class="tag">西岸观光双层巴士</span>
+          <span class="tag">直升机观光</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- SECTION: footer -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">龙华码头 · 上海徐汇滨江</div>
+    <p class="footer__note">
+      本页资料整理自公开报道，包括新华网、中国新闻网、上观新闻、澎湃新闻及百度百科等，
+      数据以码头 2025 年 5 月启用时的公开信息为准。
+    </p>
+  </div>
+</footer>
+
+<script>
+/* SECTION: image binding */
+(function () {
+  var images = document.querySelectorAll('img[data-image]');
+
+  function markLoaded(img) {
+    img.classList.add('is-loaded');
+  }
+
+  for (var i = 0; i < images.length; i++) {
+    (function (img) {
+      img.addEventListener('load', function () { markLoaded(img); });
+      img.addEventListener('error', function () { img.classList.add('is-failed'); });
+      var src = img.dataset.image;
+      if (src) {
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) { markLoaded(img); }
+      }
+    })(images[i]);
+  }
+})();
+
+/* SECTION: reveal on scroll */
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showAll() {
+    for (var i = 0; i < items.length; i++) { items[i].classList.add('is-in'); }
+  }
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    showAll();
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add('is-in');
+        observer.unobserve(entries[i].target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  for (var j = 0; j < items.length; j++) { observer.observe(items[j]); }
+
+  window.addEventListener('load', function () {
+    if (window.pageYOffset < 10) {
+      var firstScreen = document.querySelectorAll('.hero .reveal, .intro .reveal');
+      for (var k = 0; k < firstScreen.length; k++) { firstScreen[k].classList.add('is-in'); }
+    }
+  });
+})();
+
+/* SECTION: nav state */
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav) { return; }
+
+  function update() {
+    if (window.pageYOffset > 24) {
+      nav.classList.add('is-scrolled');
+    } else {
+      nav.classList.remove('is-scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>
